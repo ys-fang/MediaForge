@@ -1,0 +1,33 @@
+# Optional: GitHub Actions workflow for building releases
+# This is commented out by default - enable if you want automated builds
+
+# name: Build MediaForge
+#
+# on:
+#   push:
+#     tags:
+#       - 'v*'
+#
+# jobs:
+#   build-macos:
+#     runs-on: macos-latest
+#     steps:
+#       - uses: actions/checkout@v3
+#       - name: Set up Python
+#         uses: actions/setup-python@v4
+#         with:
+#           python-version: '3.9'
+#       - name: Install dependencies
+#         run: |
+#           pip install -r requirements.txt
+#       - name: Build app
+#         run: |
+#           python -m PyInstaller MediaForge.spec
+#       - name: Create DMG
+#         run: |
+#           # Add DMG creation script here
+#       - name: Upload Release
+#         uses: actions/upload-artifact@v3
+#         with:
+#           name: MediaForge-macOS
+#           path: dist/MediaForge.app
